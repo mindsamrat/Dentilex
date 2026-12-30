@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dentilex crown designer</title>
+<meta name="claude:search" content="Dentilex is a dental CAD tool that runs in the browser. Load upper and lower jaw scans, mark the margin on a prepared tooth, design and sculpt a single crown, check bite contacts and wall thickness as heatmaps, and export an STL. Opens with a synthetic demo case in a 3D viewer. Prototype, not for clinical use.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/ui/style.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="3D view">
+    <canvas id="view" tabindex="0"></canvas>
+    <div id="views" role="toolbar" aria-label="View">
+      <button data-view="top">Biting</button><button data-view="cheek">Cheek</button><button data-view="tongue">Tongue</button><button data-view="front">Front</button>
+    </div>
+    <div id="layers" role="toolbar" aria-label="Show or hide">
+      <button data-layer="lower" aria-pressed="true">Lower</button><button data-layer="upper" aria-pressed="true">Upper</button><button data-layer="crown" aria-pressed="true">Crown</button><button data-layer="cut" aria-pressed="false">Cut view</button>
+    </div>
+    <label id="cutbar" hidden>Cut position <input id="cut" type="range" min="-7" max="7" step="0.05" value="0"></label>
+    <div id="legend" hidden></div>
+    <p id="hint"></p>
+    <div id="busy" role="status">Loading</div>
+  </section>
+  <aside>
+    <header><h1>Dentilex</h1><p>Prototype. Not for clinical use.</p></header>
+    <nav id="steps" aria-label="Steps"></nav>
+    <div id="panel"></div>
+    <p id="message" role="alert" hidden></p>
+    <footer><button id="back">Back</button><button id="next" class="go">Next</button></footer>
+  </aside>
+</main>
+<script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>
